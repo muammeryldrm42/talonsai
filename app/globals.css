@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon: #00ffe0;
+  --acid: #aaff00;
+  --void: #030308;
+  --panel: #0f0f1a;
+  --border: #1a1a2e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--void);
+  color: #c8c8d8;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #00ffe033; }
+
+/* ── Noise texture ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  opacity: 0.018;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Grid pattern ── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 255, 224, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 224, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Glass panel ── */
+.glass {
+  background: rgba(7, 7, 15, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ── Neon glow ── */
+.neon-glow { box-shadow: 0 0 12px #00ffe044, 0 0 40px #00ffe011; }
+.neon-text  { text-shadow: 0 0 16px #00ffe066; }
+.acid-text  { text-shadow: 0 0 16px #aaff0066; }
+
+/* ── Scan line ── */
+.scanline {
+  position: fixed;
+  left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #00ffe022 40%, #00ffe044 50%, #00ffe022 60%, transparent 100%);
+  pointer-events: none;
+  z-index: 9998;
+  animation: scan 6s linear infinite;
+}
+@keyframes scan {
+  0%   { top: 0; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { top: 100vh; opacity: 0; }
+}
+
+/* ── Cursor blink ── */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.blink { animation: blink 1s step-end infinite; }
+
+/* ── Message enter ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.msg-enter { animation: fadeUp 0.35s ease-out forwards; }
+
+/* ── Typing dots ── */
+@keyframes dot {
+  0%,100% { opacity: 0.2; transform: scale(0.7); }
+  50%     { opacity: 1;   transform: scale(1); }
+}
+.dot-1 { animation: dot 1.2s ease-in-out infinite 0s; }
+.dot-2 { animation: dot 1.2s ease-in-out infinite 0.2s; }
+.dot-3 { animation: dot 1.2s ease-in-out infinite 0.4s; }
+
+/* ── Provider badge colors ── */
+.badge-groq      { color: #f97316; border-color: #f9731633; background: #f9731608; }
+.badge-gemini    { color: #4285f4; border-color: #4285f433; background: #4285f408; }
+.badge-mistral   { color: #ff6b35; border-color: #ff6b3533; background: #ff6b3508; }
+.badge-openrouter{ color: #a78bfa; border-color: #a78bfa33; background: #a78bfa08; }
+.badge-cohere    { color: #39d353; border-color: #39d35333; background: #39d35308; }
+.badge-together  { color: #f43f5e; border-color: #f43f5e33; background: #f43f5e08; }
+.badge-cloudflare{ color: #f6821f; border-color: #f6821f33; background: #f6821f08; }
+.badge-huggingface{ color: #ffd21e; border-color: #ffd21e33; background: #ffd21e08; }
+.badge-pollinations{ color: #00ffe0; border-color: #00ffe033; background: #00ffe008; }
+
+/* ── Code block ── */
+pre {
+  background: #07070f !important;
+  border: 1px solid #1a1a2e;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+code { font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; }
+
+/* ── AI content prose ── */
+.ai-prose p    { margin-bottom: 0.55em; line-height: 1.72; }
+.ai-prose h1,.ai-prose h2,.ai-prose h3 { color: #e8e8f0; font-family: 'Syne', sans-serif; font-weight: 700; margin: 0.8em 0 0.3em; }
+.ai-prose ul,.ai-prose ol { margin-left: 1.4em; margin-bottom: 0.55em; }
+.ai-prose li   { margin-bottom: 0.2em; line-height: 1.6; }
+.ai-prose strong { color: #e8e8f0; font-weight: 600; }
+.ai-prose code   { background: #00ffe010; color: #00ffe0; padding: 0.12em 0.36em; border-radius: 4px; border: 1px solid #00ffe022; }
+.ai-prose a      { color: #00ffe0; text-decoration: underline; text-decoration-color: #00ffe044; }
+.ai-prose blockquote { border-left: 2px solid #00ffe033; padding-left: 0.9em; color: #6b6b8a; font-style: italic; }
